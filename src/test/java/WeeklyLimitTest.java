@@ -33,5 +33,13 @@ public class WeeklyLimitTest {
 		assertDoesNotThrow(() -> rules.checkWeeklyLimit(240, 60));
 
 	}
-
+	
+	@Test 
+	public void rejectsNegtiveMinutes() {
+		assertThrows(IllegalArgumentException.class,() -> rules.checkWeeklyLimit(-1, 60));
+	}
+@Test 
+public void allowsFirstBooking() {
+	assertDoesNotThrow(() -> rules.checkWeeklyLimit(0,120));
+}
 }
