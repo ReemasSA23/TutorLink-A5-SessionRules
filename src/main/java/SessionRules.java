@@ -10,7 +10,7 @@ import java.util.Set;
  * Only the owner of a rule changes that rule's method.
  */
 public class SessionRules {
-
+    private static final Duration LATE_CANCEL_WINDOW = Duration.ofHours(4);
     /** BR-06 (whole team, Day 2): true if the start is less than 4 hours away. */
     public boolean isLateCancellation(LocalDateTime now, LocalDateTime start) {
            return Duration.between(now, start).compareTo(Duration.ofHours(4)) < 0;
